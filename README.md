@@ -1,6 +1,6 @@
-# Planning Permit Scraper
+# Property Details Extraction
 
-This project scrapes saves it to JSON, CSV, and XLSX files in the `data/output` directory.
+This project extracts key-value pairs and address components from property detail text blocks and saves the extracted data to JSON, CSV, and XLSX files in the `data/output` directory.
 
 ## Requirements
 
@@ -12,8 +12,8 @@ This project scrapes saves it to JSON, CSV, and XLSX files in the `data/output` 
 1. Clone the repository:
 
    ```
-   git clone https://github.com/raview69/python-exam-web-scraping.git
-   cd python-exam-web-scraping
+   git clone https://github.com/raview69/python-exam-data-extraction.git
+   cd python-exam-data-extraction
    ```
 
 2. Create and activate a virtual environment (optional but recommended):
@@ -31,7 +31,7 @@ This project scrapes saves it to JSON, CSV, and XLSX files in the `data/output` 
 
 ## Usage
 
-Run the main script to scrape the data:
+Run the main script to extract data from simulated large dataset using multiprocessing:
 
 ```
 python src/main.py
@@ -39,27 +39,19 @@ python src/main.py
 
 This will:
 
-- Scrape the list of planning permits from the specified date range (configurable in `main.py`).
-- Fetch detailed information for each permit.
+- Extract property details including address components from a list of sample texts in parallel.
+- Print the first extracted data.
 - Save the results to:
-  - `data/output/list_entries.json`, `.csv`, `.xlsx` (list of entries)
-  - `data/output/permits.json`, `.csv`, `.xlsx` (detailed permits)
+  - `data/output/property_details.json`
+  - `data/output/property_details.csv`
+  - `data/output/property_details.xlsx`
 
-Note: The date range is currently set to "14/08/2025" to "18/08/2025" in `main.py`. Adjust the `params` dictionary to change the search criteria.
+The sample input is defined in `src/main.py`. You can modify the `input_list` to process different text blocks or load from a file.
 
 ## Testing
 
 Run tests using pytest:
 
 ```
-pytest tests/
+
 ```
-
-## Project Structure
-
-- `src/`: Source code for scrapers, utilities, etc.
-- `data/`: Input and output data files.
-- `tests/`: Unit tests.
-- `dags/`: Airflow DAGs (currently empty).
-
-For more details, see the source code in `src/main.py` and `src/scrapers/scrapers.py`.
