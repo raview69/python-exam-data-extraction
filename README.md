@@ -1,4 +1,4 @@
-# Melbourne Planning Permit Scraper
+# Planning Permit Scraper
 
 This project scrapes saves it to JSON, CSV, and XLSX files in the `data/output` directory.
 
@@ -12,7 +12,7 @@ This project scrapes saves it to JSON, CSV, and XLSX files in the `data/output` 
 1. Clone the repository:
 
    ```
-   git clone <repository-url>
+   git clone https://github.com/raview69/python-exam-web-scraping.git
    cd python-exam-web-scraping
    ```
 
